@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Housing Pulse: rents, permits and new homes</title>
+<meta name="description" content="New York City rents, building permits, proposed homes and sale prices, by borough and ZIP code.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23257de0'/><path d='M8 25V14h6v11m0 0V7h10v18' fill='none' stroke='white' stroke-width='2.5' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="wrap">
+  <h1>NYC Housing Pulse</h1>
+  <p class="lede">What renters pay, what's being built, and where, from New York City's public records and Zillow's rent index.</p>
+  <p class="asof" id="asof"></p>
+</header>
+
+<div class="filter"><div class="wrap" id="boros" role="group" aria-label="Choose a borough"></div></div>
+
+<main class="wrap">
+  <p id="loading">Loading data…</p>
+  <div id="app" hidden>
+    <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+
+    <section class="card">
+      <h2>Buildings are stopping just short of 100 homes</h2>
+      <p class="sub" id="bands-sub"></p>
+      <div class="legend" id="bands-legend"></div>
+      <div class="chart" id="bands"></div>
+      <p class="note">The likely reason is a tax break. The <a href="https://www.nyc.gov/site/hpd/services-and-information/tax-incentives-485-x.page">485-x program</a>, passed in April 2024, sets minimum construction wages
+        on projects with 100 or more homes, so 99 is the largest building that avoids them. The filings show the timing and the cutoff, not each
+        developer's motive.</p>
+      <details><summary>See the numbers</summary><div class="scroll" id="bands-table"></div></details>
+    </section>
+
+    <section class="card">
+      <h2 id="rent-title"></h2>
+      <p class="sub">Typical asking rent per month for a new lease, all home types</p>
+      <div class="chart" id="rent"></div>
+      <details><summary>See the numbers</summary><div class="scroll" id="rent-table"></div></details>
+    </section>
+
+    <div class="two">
+      <section class="card">
+        <h2 id="homes-title"></h2>
+        <p class="sub">Homes in new-building applications, by quarter</p>
+        <div class="chart" id="homes"></div>
+        <details><summary>See the numbers</summary><div class="scroll" id="homes-table"></div></details>
+      </section>
+      <section class="card">
+        <h2 id="permits-title"></h2>
+        <p class="sub">New building permits issued by quarter, renewals left out</p>
+        <div class="chart" id="permits"></div>
+        <details><summary>See the numbers</summary><div class="scroll" id="permits-table"></div></details>
+      </section>
+      <section class="card">
+        <h2>What the permits are for</h2>
+        <p class="sub" id="types-sub"></p>
+        <div class="chart" id="types"></div>
+        <details><summary>See the numbers</summary><div class="scroll" id="types-table"></div></details>
+      </section>
+      <section class="card">
+        <h2 id="sales-title"></h2>
+        <p class="sub">Median recorded sale price by month, all property types</p>
+        <div class="chart" id="sales"></div>
+        <details><summary>See the numbers</summary><div class="scroll" id="sales-table"></div></details>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="head">
+        <div><h2>ZIP code map</h2><p class="sub" id="map-sub"></p></div>
+        <div class="seg" id="map-mode" role="group" aria-label="Color the map by"></div>
+      </div>
+      <div class="mapgrid">
+        <div><div id="map"></div><div class="ramp" id="ramp"></div></div>
+        <div>
+          <input type="search" id="zip-search" placeholder="Find a ZIP code" aria-label="Find a ZIP code" inputmode="numeric">
+          <div class="scroll tall" id="zip-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Largest buildings proposed</h2>
+      <p class="sub" id="projects-sub"></p>
+      <div class="scroll" id="projects"></div>
+    </section>
+
+    <section class="card notes">
+      <h2>How the numbers are made</h2>
+      <ul id="notes"></ul>
+    </section>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Sources: <a href="https://data.cityofnewyork.us/d/rbx6-tga4">DOB permits</a>, <a href="https://data.cityofnewyork.us/d/w9ak-ipjd">DOB job filings</a>,
+  <a href="https://data.cityofnewyork.us/d/usep-8jbt">property sales</a>, <a href="https://data.cityofnewyork.us/d/w2pb-icbu">past-year sales</a>,
+  <a href="https://data.cityofnewyork.us/d/pri4-ifjk">ZIP code areas</a>, <a href="https://www.zillow.com/research/data/">Zillow Observed Rent Index</a>.
+  Not affiliated with the City of New York or Zillow.</p>
+</footer>
+<div id="tip" role="status" hidden></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
